@@ -14,31 +14,24 @@ const topicIcons: Partial<Record<typeof sectionIds[number], string>> = {
 <Base>
   <section class="intro">
     <div class="intro-copy">
-      <h1>{site.heading}</h1>
+      <h1>A notebook for <em>unfinished ideas<span>.</span></em></h1>
       <p class="subtitle" id="tagline"><span class="sr-only">{site.description}</span><span class="typed" aria-hidden="true">{site.description}</span></p>
     </div>
-    <img class="glitch-globe" src="/icons/glitch-globe.webp" width="280" height="218" alt="" />
+    <div class="art"><img class="glitch-globe" src="/icons/glitch-globe.webp" width="280" height="218" alt="" /></div>
   </section>
-  <section class="topics" aria-labelledby="topics-title">
-    <h2 id="topics-title">Explore by topic</h2>
-    <div class="topic-grid">
-      {sectionIds.map(id => {
-        const section = sections[id];
-        const icon = topicIcons[id];
-        return (
-          <a class="topic-card" href={`/sections/${id}/`}>
-            <div class="topic-card-heading">
-              <h3>{section.title}</h3>
-              {icon && <img class="topic-icon" src={icon} width="76" height="60" alt="" />}
-            </div>
-            <p>{section.description}</p>
-            <span class="sample">{posts.filter(post => post.data.section === id).length} entries →</span>
-          </a>
-        );
-      })}
-    </div>
-    <p class="browse-tags"><a href="/tags/">Browse all tags →</a></p>
-  </section>
+  <nav class="topics" aria-label="Explore by topic">
+    {sectionIds.map(id => {
+      const count = posts.filter(post => post.data.section === id).length;
+      return (
+        <a class="topic-card" href={`/sections/${id}/`}>
+          <img src={topicIcons[id]} width="76" height="60" alt="" />
+          <span>{sections[id].title}</span>
+          <small>{count} {count === 1 ? 'entry' : 'entries'}</small>
+          <span aria-hidden="true">→</span>
+        </a>
+      );
+    })}
+  </nav>
   <section aria-labelledby="recent"><div class="section-heading"><h2 id="recent">Recent writing</h2><span class="eyebrow">{String(posts.length).padStart(2,'0')} entries</span></div>
     <PostList posts={posts} />
   </section>
@@ -62,42 +55,7 @@ const topicIcons: Partial<Record<typeof sectionIds[number], string>> = {
 </script>
 
 <style>
-  .intro {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(144px, 24vw, 280px);
-    align-items: center;
-    gap: clamp(18px, 4vw, 52px);
-    padding: 16px min(4vw, 48px) 16px 0;
-    border-bottom: 1px solid var(--edge);
-  }
-
-  .intro::after {
-    position: absolute;
-    right: 0;
-    bottom: -5px;
-    width: 48px;
-    height: 9px;
-    background: linear-gradient(to right, #d6bce2 50%, var(--purple) 50% 75%, var(--red) 75%);
-    content: '';
-  }
-
-  .intro h1 {
-    font-size: clamp(34px, 4.3vw, 64px);
-    text-wrap: balance;
-  }
-
-  .intro .subtitle {
-    font-size: clamp(19px, 1.8vw, 23px);
-  }
-
-  .glitch-globe,
-  .topic-icon {
-    display: block;
-    height: auto;
-    mix-blend-mode: darken;
-  }
-
+  @media (prefers-reduced-motion:no-preference) {
   .glitch-globe {
     width: 100%;
     animation: glitch 6s steps(1, end) infinite;
@@ -114,12 +72,12 @@ const topicIcons: Partial<Record<typeof sectionIds[number], string>> = {
     animation: caret 600ms steps(1, end) infinite;
   }
 
-  .topic-icon {
+  .topic-card img {
     transition: transform 160ms steps(2, end);
   }
 
   @media (hover: hover) {
-    .topic-card:hover .topic-icon {
+    .topic-card:hover .topic-card img {
       transform: translateY(-4px);
     }
   }
@@ -135,155 +93,63 @@ const topicIcons: Partial<Record<typeof sectionIds[number], string>> = {
     96% { transform: translateX(-3px); clip-path: none; }
   }
 
+  }
+  .intro {
+    display:grid;
+    grid-template-columns: 63% 37%;
+    padding:clamp(30px,4vw,60px) 0;
+    align-items:center;
+  }
+  h1 {
+    font-size:clamp(40px,6.6vw,74px);
+    line-height:1.02;
+    font-weight:normal;
+    letter-spacing:-.05em;
+    margin-bottom:20px;
+  }
+  em { display:block; color:var(--purple) }
+  em span { color:var(--red) }
+  .subtitle { font-size:clamp(18px,1.75vw,22px); text-wrap:balance }
+  .art {
+    background:radial-gradient(var(--dots,#c9b8ce) .9px, transparent 1px) center / 12px 12px;
+    padding:4% 7%;
+  }
+  img { display:block; width:100%; height:auto; mix-blend-mode:darken }
   .topics {
-    padding: 20px 0;
-    border-bottom: 1px solid var(--edge);
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:0;
+    border-block:1px solid var(--edge);
+    padding:20px 0;
   }
-
-  .topics > h2 {
-    margin-bottom: 14px;
-    font-size: 24px;
-    letter-spacing: -.5px;
-  }
-
-  .topic-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-  }
-
   .topic-card {
-    display: flex;
-    flex-direction: column;
-    padding: 18px;
-    border: 1px solid var(--line);
-    text-decoration: none;
-    transition: transform 120ms steps(3, end), box-shadow 120ms steps(3, end), background-color 120ms ease-out;
+    display:grid;
+    grid-template-columns:54px auto 1fr;
+    column-gap:16px;
+    align-items:center;
+    padding:10px clamp(12px,2vw,30px);
+    font-size:clamp(18px,2vw,23px);
+    text-decoration:none;
+    color:var(--purple);
   }
-
-  .topic-card-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin: -8px 0 8px;
-    min-height: 52px;
+  .topic-card + .topic-card { border-left:1px solid var(--line) }
+  .topic-card img { grid-row:1/3 }
+  small { font:12px/1.6 'Courier New',monospace; color:var(--muted) }
+  .topic-card span:last-child { grid-column:3; grid-row:1/3; justify-self:end }
+  .topic-card:hover, .topic-card:focus-visible { background:var(--surface) }
+  @media(max-width:900px){
+    .topic-card { grid-template-columns:38px auto 1fr; column-gap:8px; padding:8px }
   }
-
-  .topic-card h3 {
-    margin: 0;
-    font-size: 22px;
-    text-decoration: underline;
-  }
-
-  .topic-icon {
-    flex: none;
-    width: clamp(38px, 5.2vw, 68px);
-  }
-
-  .topic-card p {
-    margin: 0 0 16px;
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.35;
-  }
-
-  .topic-card .sample {
-    margin-top: auto;
-    font-size: 11px;
-  }
-
-  .topic-card:hover,
-  .topic-card:focus-visible {
-    background: var(--surface);
-  }
-
-  .topic-card:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-purple);
-  }
-
-  @media (hover: hover) {
-    .topic-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-purple);
-    }
-  }
-
-  .browse-tags {
-    margin: 16px 0 0;
-    font-size: 15px;
-  }
-
-  @media (700px < width <= 900px) {
-    .topic-card {
-      padding: 14px;
-    }
-
-    .topic-card h3 {
-      font-size: 19px;
-    }
-  }
-
-  @media (max-width: 700px) {
-    .intro {
-      gap: 16px;
-      padding: 24px 0 18px;
-    }
-
-    .topic-grid {
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .topic-card {
-      padding: 16px;
-    }
-
-    .topic-card-heading {
-      min-height: 40px;
-    }
-
-    .topic-icon {
-      width: 52px;
-    }
-
-    .topic-card p {
-      margin-bottom: 10px;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .intro {
-      grid-template-columns: 1fr;
-    }
-
-    .intro h1 {
-      text-wrap: wrap;
-    }
-
-    .glitch-globe {
-      justify-self: end;
-      width: clamp(145px, 43vw, 210px);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .glitch-globe, .typing::after {
-      animation: none;
-    }
-
-    .topic-icon, .topic-card {
-      transition: none;
-    }
-
-    .topic-card:hover .topic-icon {
-      transform: none;
-    }
-
-    .topic-card:hover,
-    .topic-card:focus-visible {
-      transform: none;
-    }
+  @media(max-width:700px){
+    .intro { grid-template-columns:1fr auto; row-gap:18px }
+    .intro-copy { display:contents }
+    h1 { grid-column:1/-1; font-size:clamp(36px,11vw,60px); margin:0 }
+    .art { width:30vw; padding:0; background:none }
+    .subtitle { font-size:17px; padding-right:8px }
+    .topics { padding:12px 0 }
+    .topic-card { display:flex; flex-direction:column; padding:4px 0; gap:4px; font-size:clamp(13px,4vw,18px) }
+    .topic-card img { width:40px }
+    .topic-card span:last-child { display:none }
+    small { font-size:11px }
   }
 </style>

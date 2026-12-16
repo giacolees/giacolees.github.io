@@ -1,12 +1,10 @@
 ---
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
-import { getCollection } from 'astro:content';
 import { site } from '../site';
 interface Props { title?: string; description?: string; }
 const { title, description = site.description } = Astro.props;
 const current = Astro.url.pathname;
-const entryCount = (await getCollection('posts')).length;
 ---
 <!doctype html>
 <html lang="en">
@@ -16,16 +14,52 @@ const entryCount = (await getCollection('posts')).length;
     <meta name="description" content={description} /><meta name="theme-color" content="#54077e" />
     <link rel="alternate" type="application/rss+xml" title={`${site.name} — RSS`} href="/rss.xml" />
     <link rel="icon" href="/icons/giacolees-favicon.png" type="image/png" sizes="32x32" />
+    <script is:inline>
+      (() => {
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        let choice;
+        try { choice = localStorage.getItem('journal-theme') } catch {}
+        function apply() {
+          const dark = choice ? choice === 'dark' : system.matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          document.querySelector('meta[name=theme-color]').content = dark ? '#19151e' : '#f7f4ed';
+          document.querySelector('#theme')?.setAttribute('aria-pressed', String(dark));
+        }
+        apply();
+        system.addEventListener('change', apply);
+        document.addEventListener('DOMContentLoaded', () => {
+          const button = document.querySelector('#theme');
+          button.hidden = false;
+          apply();
+          button.onclick = () => {
+            choice = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem('journal-theme', choice) } catch {}
+            apply();
+          };
+        });
+      })();
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="shell">
-      <header class="window">
-        <div class="titlebar"><img src="/icons/document.svg" width="22" height="27" alt="" /><span>research journal<span class="status"> — {entryCount} entries</span></span><div class="controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></div></div>
-        <div class="toolbar">
-          <a class="identity" href="/"><img src="/icons/giacolees-logo.svg" width="360" height="228" alt={site.name} fetchpriority="high" /></a>
-          <nav aria-label="Main"><a href="/" aria-current={current === '/' ? 'page' : undefined}>Home</a><span aria-hidden="true">/</span><a href="/about/" aria-current={current === '/about/' ? 'page' : undefined}>About</a></nav>
-        </div>
+      <header class="masthead">
+        <a class="brand" href="/">
+          <img src="/icons/giacolees-logo.svg" width="360" height="228" alt={site.name} />
+          <span>Research journal</span>
+        </a>
+        <nav aria-label="Main">
+          {['Home','Tags','About','RSS'].map((label,i) => {
+            const href = ['/','/tags/','/about/','/rss.xml'][i];
+            return <a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>
+          })}
+          <button hidden id="theme" aria-label="Dark mode" title="Toggle dark mode">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path class="moon" d="M21 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/>
+              <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+            </svg>
+          </button>
+        </nav>
       </header>
       <main id="main" tabindex="-1"><slot /></main>
       <footer><em>handmade on the internet</em><nav aria-label="Footer"><a href="/rss.xml">RSS</a><a href="/">Home</a><span aria-hidden="true">/</span><a href="/about/">About</a></nav></footer>

@@ -1,0 +1,42 @@
+---
+interface Props { id: string }
+const { id } = Astro.props;
+const range = (n: number) => Array.from({length:n}, (_,i) => i);
+---
+{['radiance-fields','rl_intro','tokenizers','hardware-aware-programming-for-dummies'].includes(id) &&
+<svg viewBox="0 0 132 90" width="132" height="90" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+  {id === 'radiance-fields' && <>
+    <g transform="rotate(-25 78 45)">
+      {range(9).map(i => <ellipse cx="78" cy="45" rx={4+i*3.5} ry="32" opacity={0.25+i*.09}/>)}
+      <ellipse cx="78" cy="45" rx="32" ry="11" stroke-dasharray="2 3"/>
+    </g>
+    <path d="M10 62 84 21M10 62l87-8M10 62l86 9" stroke="var(--red)"/>
+    <path d="M5 57h10v10H5z" fill="var(--red)" stroke="none"/>
+  </>}
+  {id === 'rl_intro' && <>
+    {range(6).map(x => range(4).map(y => <rect x={9+x*19} y={7+y*19} width="19" height="19" opacity=".35"/>))}
+    <path fill="currentColor" d="M28 26h19v38H28zM66 26h38v19H66z"/>
+    <path d="M18 73V16h38v38h57V16m-6 7 6-7 6 7" stroke="var(--red)" stroke-width="3"/>
+    <circle cx="18" cy="73" r="4" fill="currentColor"/>
+  </>}
+  {id === 'tokenizers' && <>
+    <path d="M15 28v13h89V28M60 41v15" stroke-dasharray="3 3"/>
+    {['t','o','k','e','n'].map((letter,i) => <g transform={`translate(${4+23*i} 7)`}>
+      <rect width="22" height="22"/><text x="11" y="16">{letter}</text>
+    </g>)}
+    <rect x="21" y="56" width="78" height="26" stroke="var(--red)" stroke-width="2"/>
+    <text x="60" y="74">token</text>
+  </>}
+  {id === 'hardware-aware-programming-for-dummies' && <>
+    {range(3).map(i => <g transform={`translate(66 ${24+20*i})`}>
+      <path d="M-50 0 0-19 50 0 0 19Z" fill="var(--paper)"/>
+      <path d="M-50 0v7L0 26 50 7V0L0 19Z" fill="currentColor"/>
+    </g>)}
+    <path d="M42 24 66 15 90 24 66 33Z" fill="var(--red)" stroke="none"/>
+  </>}
+</svg>}
+<style>
+  svg { display:block; margin-top:16px; color:var(--purple) }
+  text { font:16px monospace; text-anchor:middle; fill:currentColor; stroke:none }
+  @media(max-width:700px) { svg { display:none } }
+</style>
