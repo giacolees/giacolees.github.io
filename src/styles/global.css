@@ -1,3 +1,10 @@
+@font-face {
+  font-family: 'Space Mono';
+  src: url('/fonts/space-mono-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   --step: 60ms;
   --paper: #f7f4ed;
@@ -23,7 +30,7 @@
 .masthead { padding:24px 0; justify-content:space-between; border-bottom:1px solid var(--ink) }
 .brand { gap:22px; text-decoration:none }
 .brand img { width:92px; height:auto; mix-blend-mode:darken }
-.brand span { font:12px 'Courier New',monospace; text-transform:uppercase; letter-spacing:1.4px; color:var(--muted); border-left:1px solid var(--line); padding:6px 0 6px 22px }
+.brand span { font:700 12px 'Space Mono','Courier New',monospace; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); border-left:1px solid var(--line); padding:6px 0 6px 22px }
 .masthead nav { gap:clamp(14px,3vw,34px); font:16px/1.5 system-ui,sans-serif }
 .masthead nav a { padding:6px 0; text-decoration:none; color:var(--ink) }
 .masthead [aria-current] { box-shadow:inset 0 -2px var(--red) }

@@ -13,11 +13,8 @@ const topicIcons: Partial<Record<typeof sectionIds[number], string>> = {
 ---
 <Base>
   <section class="intro">
-    <div class="intro-copy">
-      <h1>A notebook for <em>unfinished ideas<span>.</span></em></h1>
-      <p class="subtitle" id="tagline"><span class="sr-only">{site.description}</span><span class="typed" aria-hidden="true">{site.description}</span></p>
-    </div>
-    <div class="art"><img class="glitch-globe" src="/icons/glitch-globe.webp" width="280" height="218" alt="" /></div>
+    <h1>A notebook for <em>unfinished ideas<span>.</span></em></h1>
+    <p class="subtitle" id="tagline"><span class="sr-only">{site.description}</span><span class="typed" aria-hidden="true">{site.description}</span></p>
   </section>
   <nav class="topics" aria-label="Explore by topic">
     {sectionIds.map(id => {
@@ -56,11 +53,6 @@ const topicIcons: Partial<Record<typeof sectionIds[number], string>> = {
 
 <style>
   @media (prefers-reduced-motion:no-preference) {
-  .glitch-globe {
-    width: 100%;
-    animation: glitch 6s steps(1, end) infinite;
-  }
-
   .typing::after {
     content: '';
     display: inline-block;
@@ -86,19 +78,9 @@ const topicIcons: Partial<Record<typeof sectionIds[number], string>> = {
     50% { opacity: 0; }
   }
 
-  @keyframes glitch {
-    0%, 90%, 100% { transform: none; clip-path: none; }
-    92% { transform: translateX(-6px); clip-path: inset(30% 0 52% 0); }
-    94% { transform: translateX(8px); clip-path: inset(58% 0 24% 0); }
-    96% { transform: translateX(-3px); clip-path: none; }
-  }
-
   }
   .intro {
-    display:grid;
-    grid-template-columns: 63% 37%;
     padding:clamp(30px,4vw,60px) 0;
-    align-items:center;
   }
   h1 {
     font-size:clamp(40px,6.6vw,74px);
@@ -110,10 +92,6 @@ const topicIcons: Partial<Record<typeof sectionIds[number], string>> = {
   em { display:block; color:var(--purple) }
   em span { color:var(--red) }
   .subtitle { font-size:clamp(18px,1.75vw,22px); text-wrap:balance }
-  .art {
-    background:radial-gradient(var(--dots,#c9b8ce) .9px, transparent 1px) center / 12px 12px;
-    padding:4% 7%;
-  }
   img { display:block; width:100%; height:auto; mix-blend-mode:darken }
   .topics {
     display:grid;
@@ -141,11 +119,8 @@ const topicIcons: Partial<Record<typeof sectionIds[number], string>> = {
     .topic-card { grid-template-columns:38px auto 1fr; column-gap:8px; padding:8px }
   }
   @media(max-width:700px){
-    .intro { grid-template-columns:1fr auto; row-gap:18px }
-    .intro-copy { display:contents }
-    h1 { grid-column:1/-1; font-size:clamp(36px,11vw,60px); margin:0 }
-    .art { width:30vw; padding:0; background:none }
-    .subtitle { font-size:17px; padding-right:8px }
+    h1 { font-size:clamp(36px,11vw,60px); margin-bottom:18px }
+    .subtitle { font-size:17px }
     .topics { padding:12px 0 }
     .topic-card { display:flex; flex-direction:column; padding:4px 0; gap:4px; font-size:clamp(13px,4vw,18px) }
     .topic-card img { width:40px }
